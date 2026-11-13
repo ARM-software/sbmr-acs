@@ -37,7 +37,6 @@ Library                 utils.py
 Library                 var_funcs.py
 Library                 SCPLibrary  WITH NAME  scp
 Library                 gen_robot_valid.py
-Library                 SSHLibrary
 
 *** Variables ***
 

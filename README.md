@@ -184,6 +184,8 @@ For Serial over LAN (SOL) configuration, SBMR-ACS will verify SOL capability and
 
 For Virtual Media configuration, update `VM_URL` to point to the OS image used for Virtual Media testing. If authentication or transfer settings are required, update the optional Virtual Media variables in [*config*](config).
 
+For host-side Virtual Media verification, a working Host OS console over SOL is required. IPMI SOL is used by default. The user must have `sudo` access, and the host must provide `lsblk`, `mount`, `umount`, `dd`, and `timeout`. The test fails if SOL access or Virtual Media verification is unsuccessful.
+
 For self-declaration information, SBMR-ACS has a limitation in verifying some SBMR-defined interfaces. Vendors must declare whether the system supports the corresponding SBMR-compliant interfaces by setting each applicable self-declaration variable to `1`. Leave the variable set to `0` if the interface is not supported.
 
 ### Running SBMR-ACS Out-of-Band (OOB) tests:

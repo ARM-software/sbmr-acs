@@ -40,6 +40,7 @@ Test MCTP Side Band Physical Binding
     ...  Verify MCTP Physical Binding
     ...  ${MCTP_SB_INTERFACES}
     ...  SIDE-BAND
+    [Teardown]  Record M3 SB Result  M3_SB_9
 
 
 Test MCTP BMC IO Physical Binding
@@ -66,6 +67,7 @@ Test MCTP Side Band Transport Protocol
     ...  Verify MCTP Transport Protocol
     ...  ${MCTP_SB_INTERFACES}
     ...  SIDE-BAND
+    [Teardown]  Record M3 SB Result  M3_SB_3
 
 
 Test MCTP BMC IO Transport Protocol
@@ -92,6 +94,7 @@ Test MCTP Side Band I3C PCIe VDM Binding
     ...  Verify MCTP I3C PCIe VDM Binding
     ...  ${MCTP_SB_INTERFACES}
     ...  SIDE-BAND
+    [Teardown]  Record M3 SB Result  M4_SB_1
 
 
 Test MCTP BMC IO I3C PCIe VDM Binding

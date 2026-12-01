@@ -70,13 +70,6 @@ Declaration For M2_RAS_2 Redfish Platform Error Record Support
     ${M2_RAS_2_REDFISH_PLATFORM_ERROR_RECORD_SUPPORT}  M2_RAS_2  Redfish LogEntry platform error record support
 
 
-Declaration For M3_SB_1 PMCI Side-Band Interface
-    [Documentation]  Declaration for PMCI-based BMC-to-SatMC side-band interface.
-    [Tags]  M3_SB_1_PMCI_Side_Band_Interface_Declaration
-    [Template]  Verify Declaration
-    ${M3_SB_1_PMCI_SIDE_BAND_INTERFACE_SUPPORT}  M3_SB_1  PMCI-based BMC-to-SatMC side-band interface
-
-
 Declaration For M3_SB_5 SPDM Security Protocol
     [Documentation]  Declaration for SPDM security protocol support.
     [Tags]  M3_SB_5_SPDM_Security_Protocol_Declaration

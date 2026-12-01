@@ -190,3 +190,16 @@ Get MCTP Network Details
     # busctl prints an array element count before the EIDs, for example "ay 1 8".
     ${local_eids}=  Evaluate  re.findall(r'\\d+', '''${local_eids_output}''')[1:]  modules=re
     RETURN  ${control_interface}  ${local_eids}
+
+
+Record M3 SB Result
+    [Documentation]  Record a supporting requirement's test status for M3_SB_1.
+    [Arguments]  ${rule}
+
+    ${results}=  Get Variable Value  \${M3_SB_RESULTS}  ${None}
+    IF  $results is None
+        ${results}=  Create Dictionary
+    END
+
+    Set To Dictionary  ${results}  ${rule}  ${TEST STATUS}
+    Set Global Variable  \${M3_SB_RESULTS}  ${results}

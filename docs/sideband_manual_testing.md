@@ -45,10 +45,11 @@ SBMR standardizes the side-band interface based on the DMTF PMCI workgroup stand
   </tr>
   <tr>
     <td>1</td>
-    <td>Verify all required side-band test cases are compliant: <b>MCTP_Test_Case_001</b>, <b>MCTP_Test_Case_002</b>, <b>MCTP_Test_Case_003</b>, <b>PLDM_Test_Case_001</b>, <b>PLDM_Test_Case_002</b>.</td>
-    <td>Compliant if all listed test cases are compliant; otherwise non-compliant.</td>
+    <td>Verify side-band compliance for <b>PLDM_Test_Case_001</b> (M3_SB_2), <b>MCTP_Test_Case_002</b> (M3_SB_3), and <b>PLDM_Test_Case_002</b> (M3_SB_4), together with at least one of <b>MCTP_Test_Case_001</b> (M3_SB_9) or <b>MCTP_Test_Case_003</b> (M4_SB_1). I/O-related checks are excluded.</td>
+    <td>Compliant if M3_SB_2, M3_SB_3, and M3_SB_4 are compliant and at least one of M3_SB_9 or M4_SB_1 is compliant.</td>
   </tr>
 </table>
+When M3_SB_1 is executed independently, it reports SKIP because the supporting test results are unavailable. To obtain a compliance result, M3_SB_1 must be executed together with its required supporting tests within the same OOB test run, allowing its result to be derived from their outcomes.
 
 <a id="mctp_test_case_001"></a>
 ## MCTP_Test_Case_001

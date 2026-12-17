@@ -38,7 +38,7 @@ Test PLDM Side Band Platform Functions
     ...  Verify PLDM Platform Functions
     ...  ${MCTP_SB_INTERFACES}
     ...  SIDE-BAND
-
+    [Teardown]  Record M3 SB Result  M3_SB_2
 
 Test PLDM Side Band Over MCTP Binding
     [Documentation]  Verify PLDM commands are carried over configured SIDE-BAND interfaces.
@@ -51,7 +51,7 @@ Test PLDM Side Band Over MCTP Binding
     ...  Verify PLDM Over MCTP Binding
     ...  ${MCTP_SB_INTERFACES}
     ...  SIDE-BAND
-
+    [Teardown]  Record M3 SB Result  M3_SB_4
 
 Test PLDM BMC IO Management
     [Documentation]  Verify PLDM management through configured BMC-IO interfaces.
@@ -65,6 +65,39 @@ Test PLDM BMC IO Management
     ...  ${MCTP_IO_INTERFACES}
     ...  BMC-IO
 
+M3_SB_1 PMCI Side-Band Interface
+    [Documentation]  Derive PMCI side-band compliance from the supporting requirements.
+    # Retain the existing tag to preserve metadata and result consumers.
+    [Tags]  M3_SB_1_PMCI_Side_Band_Interface_Declaration
+
+    ${results}=  Get Variable Value  \${M3_SB_RESULTS}  ${None}
+    IF  $results is None
+        ${results}=  Create Dictionary
+    END
+
+    ${sb2}=  Evaluate  $results.get("M3_SB_2", "NOT_RUN")
+    ${sb3}=  Evaluate  $results.get("M3_SB_3", "NOT_RUN")
+    ${sb4}=  Evaluate  $results.get("M3_SB_4", "NOT_RUN")
+    ${sb9}=  Evaluate  $results.get("M3_SB_9", "NOT_RUN")
+    ${m4sb1}=  Evaluate  $results.get("M4_SB_1", "NOT_RUN")
+
+    Log  M3_SB_1 dependencies: M3_SB_2=${sb2}, M3_SB_3=${sb3}, M3_SB_4=${sb4}, M3_SB_9=${sb9}, M4_SB_1=${m4sb1}  console=True
+
+    IF  $sb2 == "FAIL" or $sb3 == "FAIL" or $sb4 == "FAIL"
+        Fail  M3_SB_1: a mandatory side-band requirement failed.
+    END
+
+    IF  $sb2 != "PASS" or $sb3 != "PASS" or $sb4 != "PASS"
+        Skip  M3_SB_1: one or more mandatory side-band results are unavailable.
+    END
+
+    IF  $sb9 == "PASS" or $m4sb1 == "PASS"
+        Log  M3_SB_1 passed: mandatory tests passed and a physical binding passed.
+    ELSE IF  $sb9 == "SKIP" or $m4sb1 == "SKIP" or ($sb9 == "NOT_RUN" and $m4sb1 == "NOT_RUN")
+        Skip  M3_SB_1: no passing physical binding is confirmed; validation incomplete.
+    ELSE
+        Fail  M3_SB_1: neither M3_SB_9 nor M4_SB_1 passed.
+    END
 
 *** Keywords ***
 Run Automated Check Or Declaration
